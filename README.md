@@ -58,6 +58,12 @@ Mark any project with one of three statuses, either straight from the listing or
 | ✗ Skip        | You decided not to bid. Project is hidden from future listings.   |
 | ⏱ Check Later | Still undecided. Project stays visible, with a status indicator.  |
 
+### Budget-change flag
+
+LanceTrack remembers the budget a project had when you marked it. If the client changes the budget later, a **Budget changed: old → new** flag appears on the project's listing card, on its project page and in the popup — so you can see it before opening the project again. Marking the project again (or clicking **Dismiss** in the popup) accepts the new budget.
+
+Budgets are read wherever Freelancer.com shows them with a currency code: signed-in search cards and project pages. The public Browse Projects cards don't show a currency code, so they're not used for comparison.
+
 ### Smart Listing Filtering
 
 - Already-reviewed projects are hidden the moment listings load
@@ -97,7 +103,7 @@ Each project card is scanned automatically. Projects you have already marked **B
 
 ### On a Project Page
 
-The same three buttons appear under the project title. Click one to mark the project — the button confirms your choice. The toolbar re-injects itself if Freelancer.com's Angular frontend re-renders the page, and stays in place when you switch between the project's **Details** and **Proposals** tabs.
+The same three buttons appear under the project title. Click one to mark the project — the button confirms your choice. If the budget has changed since you marked it, a flag next to the buttons shows the old and new budget. The toolbar re-injects itself if Freelancer.com's Angular frontend re-renders the page, and stays in place when you switch between the project's **Details** and **Proposals** tabs.
 
 ### The Popup
 
@@ -251,6 +257,11 @@ Building this extension against Freelancer.com's Angular frontend surfaced sever
 
 ## Changelog
 
+**1.1.0** (Chrome)
+
+- New: budget-change flag. LanceTrack saves a project's budget when you mark it, and flags the project on listings, on its page and in the popup if the client changes the budget later.
+- Excel export now includes the budget when marked and the current budget.
+
 **1.0.0** (Chrome)
 
 - Initial release.
@@ -261,7 +272,7 @@ Building this extension against Freelancer.com's Angular frontend surfaced sever
 
 LanceTrack sends one anonymous ping when the extension is installed or updated, when your browser updates, and each time your browser starts. This contains: the event type, a random install ID (used only to count distinct installs), browser name and version, operating system, country (derived from your IP at request time — the IP itself is not stored), extension name, extension version, and an anonymous timestamp.
 
-Everything you track — projects, statuses, search settings — is stored locally in your browser using `chrome.storage.local`, taken directly from the Freelancer.com pages you visit (project title, URL) or entered by you (search settings). It is never transmitted to us or anyone else — but because it's still handled by the extension, it's disclosed below as its own category, separate from the analytics ping.
+Everything you track — projects, statuses, budgets, search settings — is stored locally in your browser using `chrome.storage.local`, taken directly from the Freelancer.com pages you visit (project title, URL, budget) or entered by you (search settings). It is never transmitted to us or anyone else — but because it's still handled by the extension, it's disclosed below as its own category, separate from the analytics ping.
 
 Full details below.
 
@@ -286,6 +297,7 @@ Full details below.
 
 - Project titles and URLs, taken from the Freelancer.com pages you visit, for projects you mark Bid Done, Skip, or Check Later
 - The status and timestamps you assign to each tracked project
+- The budget shown for each tracked project when you marked it, and a changed budget if one is seen later
 - Your saved search keywords and saved search URL
 
 You can view, export, or permanently delete all of this local data at any time from the extension's popup.
